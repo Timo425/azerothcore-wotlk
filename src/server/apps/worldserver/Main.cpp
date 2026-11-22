@@ -616,6 +616,12 @@ void WorldUpdateLoop()
             continue;
         }
 
+        // Local change (wow-bots pause): the launcher freezes this process to pause the game. The
+        // first tick after the thaw would be as long as the pause, and every buff, DoT and timer
+        // shorter than that would run out at once. A gap this long is a pause, not lag: skip it.
+        if (diff > 10 * IN_MILLISECONDS)
+            diff = minUpdateDiff;
+
         sWorld->Update(diff);
         realPrevTime = realCurrTime;
 
